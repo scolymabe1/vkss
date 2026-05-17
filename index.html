@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./output.css" rel="stylesheet">
+    <script src="//unpkg.com/alpinejs" defer></script>
+</head>
+<body class="font-geist">
+    <header class="bg-gray-800 font-extralight text-white py-2">
+        <div class="container mx-auto flex justify-between">
+            <a href="." class="font-medium">
+                Вкусняшка
+            </a>
+            <nav class="flex gap-4">
+                <a href="#" class="hover:text-gray-300">О нас</a>
+                <a href="#" class="hover:text-gray-300">Меню</a>
+                <a href="#" class="hover:text-gray-300">Где нас найти?</a>
+                <a href="#" class="hover:text-gray-300">Товар</a>
+                <a href="#" class="hover:text-gray-300">ЮзерПанель</a>
+                <a href="#" class="hover:text-gray-300">АдминПанель</a>
+            </nav>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-gray-300">Вход</a>
+                <a href="#" class="hover:text-gray-300">Регистрация</a>
+                <a href="#" class="hover:text-gray-300">Выход</a>
+            </div>
+        </div>
+        
+    </header>
+    <main class="py-10">
+        <section>
+            <div class="container mx-auto flex flex-col gap-y-6">
+                <h1 class="font-black text-3xl ">
+                    О нас
+                </h1>
+                
+                <p class="font-extralight text-xl text-gray-600">
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. 
+                    Facilis quia cupiditate fuga tenetur, nemo rem quam ducimus quidem nulla! 
+                    Consectetur voluptas quaerat, ipsa id consequuntur ipsam corporis quos totam dolore.
+                </p>
+                
+                <div class="font-medium flex w-full items-center gap-x-2" 
+                    x-data="{
+                        i: 0,
+                        items: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg']
+                    }">
+                    
+                    <button class="bg-black hover:opacity-75 min-w-8 min-h-8 rounded-full text-gray-50 text-center font-black cursor-pointer" 
+                            @click="i<=0 ? i=4 : i--">
+                        <
+                    </button>
+
+                    <div class="h-160 bg-gray-100 flex-grow">
+                        <img :src="'./img/slider/' + items[i]" alt="" class="h-full w-full object-cover">
+                    </div>
+
+                    <button class="bg-black hover:opacity-75 min-w-8 min-h-8 rounded-full text-gray-50 text-center font-black hover:cursor-pointer" 
+                            @click="i>=4 ? i=0 : i++">
+                        >
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        footer
+    </footer>
+</body>
+</html>
